@@ -24,7 +24,8 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - run: npm ci
+      # Nicht "npm ci": Die unter Windows erzeugte Lock-Datei enthält nicht alle Linux-Zusatzpakete, npm ci bricht deshalb ab.
+      - run: npm install --no-audit --no-fund
       - run: npm test
       - run: npm run build
       - uses: actions/upload-pages-artifact@v5
