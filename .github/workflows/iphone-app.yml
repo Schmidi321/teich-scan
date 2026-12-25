@@ -19,6 +19,15 @@ on:
         description: "Signierte Datei zum Aufspielen per Kabel bauen (Ad-hoc, registrierte iPhones)"
         type: boolean
         default: false
+      rechner:
+        description: "Mac-Typ bei GitHub. Wenn kein Arm-Mac frei ist (Lauf bleibt in der Warteschlange), einen Intel-Mac nehmen."
+        type: choice
+        default: macos-latest
+        options:
+          - macos-latest
+          - macos-26-intel
+          - macos-15
+          - macos-15-intel
 
 permissions:
   contents: read
@@ -29,7 +38,7 @@ concurrency:
 
 jobs:
   bauen:
-    runs-on: macos-latest
+    runs-on: ${{ inputs.rechner }}
     timeout-minutes: 75
     env:
       TEAM_ID: 7636UDD394
