@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Teich-Scan</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" href="icons/icon-192.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Teich-Scan" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="stylesheet" href="/src/stil.css" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2" /><circle cx="12" cy="12" r="3.2" /></symbol>
+        <symbol id="i-ergebnis" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2" /><rect x="13.5" y="3.5" width="7" height="7" rx="2" /><rect x="3.5" y="13.5" width="7" height="7" rx="2" /><rect x="13.5" y="13.5" width="7" height="7" rx="2" /></symbol>
+        <symbol id="i-karte" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2ZM9 4v14M15 6v14" /></symbol>
+        <symbol id="i-3d" viewBox="0 0 24 24"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4ZM4 7l8 4 8-4M12 11v10" /></symbol>
+        <symbol id="i-material" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01" /></symbol>
+        <symbol id="i-optionen" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 12h3M13 12h7M4 17h11" /><circle cx="16" cy="7" r="2.4" /><circle cx="10" cy="12" r="2.4" /><circle cx="18" cy="17" r="2.4" /></symbol>
+        <symbol id="i-datei" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5ZM14 3v5h5M12 12v6M9 15l3 3 3-3" /></symbol>
+        <symbol id="i-pfeil" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" /></symbol>
+        <symbol id="i-teilen" viewBox="0 0 24 24"><path d="M12 15V3M8 7l4-4 4 4M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1" /></symbol>
+        <symbol id="i-weg" viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13" /></symbol>
+      </defs>
+    </svg>
+
+    <header class="kopf">
+      <div class="kopf-text">
+        <h1 id="titel">Teich-Scan</h1>
+        <p id="untertitel">Folie, Wasser und Material aus dem Scan deiner Teichgrube</p>
+      </div>
+      <button type="button" id="optionen-auf" class="rund" aria-label="Optionen"><svg class="symbol"><use href="#i-optionen" /></svg></button>
+    </header>
+
+    <main class="inhalt">
+      <!-- Reiter: Scan -->
+      <section class="seite" data-seite="scan">
+        <div class="karte-box start">
+          <svg class="teichbild" viewBox="0 0 360 150" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ein Teich von oben mit seinen Tiefenzonen, der Folie und einem Schnitt">
+            <rect width="360" height="150" fill="#d6ceba" />
+            <rect x="26" y="10" width="308" height="130" rx="4" fill="none" stroke="#334155" stroke-width="1.4" stroke-dasharray="7 5" transform="rotate(-4 180 75)" />
+            <g transform="rotate(-4 180 75)">
+              <defs><path id="teichform" d="M52 78C50 47 98 27 172 25c76-2 136 14 140 50 3 35-58 53-134 53-74 0-124-17-126-50Z" /></defs>
+              <use href="#teichform" fill="#d9e7b0" stroke="#1f2937" stroke-opacity=".55" stroke-width="1.4" />
+              <use href="#teichform" fill="#a9d18e" transform="translate(180 76) scale(.9 .88) translate(-180 -76)" />
+              <use href="#teichform" fill="#7fc3b0" transform="translate(184 77) scale(.68 .64) translate(-180 -76)" />
+              <use href="#teichform" fill="#6aa6c8" transform="translate(188 78) scale(.48 .44) translate(-180 -76)" />
+              <use href="#teichform" fill="#4a7ea6" transform="translate(190 79) scale(.34 .28) translate(-180 -76)" />
+            </g>
+            <path d="M44 96 316 52" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" />
+            <path d="M44 96 316 52" fill="none" stroke="#1d4ed8" stroke-width="2.5" stroke-linecap="round" />
+            <circle cx="44" cy="96" r="4" fill="#1d4ed8" /><circle cx="316" cy="52" r="4" fill="#1d4ed8" />
+          </svg>
+          <button type="button" id="app-scan" class="knopf haupt gross" hidden><svg class="symbol"><use href="#i-scan" /></svg>Grube jetzt scannen</button>
+          <label class="schalter-zeile" id="farbe-zeile" hidden>
+            <span><b>In Farbe aufnehmen</b><small>Die Kamera färbt das 3D-Modell ein.</small></span>
+            <input type="checkbox" id="app-farbe" class="schieber" checked />
+          </label>
+          <label class="ablage" id="ablage">
+            <input type="file" id="datei" accept=".obj,.ply,.glb,.gltf" hidden />
+            <svg class="symbol gross-symbol"><use href="#i-datei" /></svg>
+            <strong>Scan-Datei laden</strong>
+            <span>OBJ, PLY oder GLB aus einer Scanner-App. Hier antippen oder hineinziehen.</span>
+          </label>
+          <button type="button" id="beispiel" class="knopf weich">Beispielgrube ansehen</button>
+          <p class="status" id="status" role="status"></p>
+        </div>
+
+        <section id="verlauf-box" hidden>
+          <h2 class="gruppen-titel">Letzte Scans</h2>
+          <ul class="liste-gruppe" id="verlauf"></ul>
+        </section>
+
+        <h2 class="gruppen-titel">So scannst du richtig</h2>
+        <ol class="liste-gruppe tipps">
+          <li><b>Grube leer und trocken.</b> Das LiDAR sieht nicht durch Wasser.</li>
+          <li><b>Langsam einmal ganz um den Rand gehen</b>, das iPhone schräg nach unten. Die Reichweite ist etwa 5 m.</li>
+          <li><b>Steile Stufen von beiden Seiten</b> erfassen, sonst bleiben Lücken dahinter.</li>
+          <li><b>Etwa 1 m Gelände rundherum</b> mitscannen. Daraus wird die Oberkante bestimmt.</li>
+          <li><b>Keine grelle Mittagssonne.</b> Bewölkt oder abends reicht der Scanner weiter.</li>
+        </ol>
+        <p class="fuss"><button type="button" id="beispiel-obj" class="text-knopf">Beispielgrube als OBJ-Datei speichern</button></p>
+      </section>
+
+      <!-- Kein Scan geladen -->
+      <section class="seite leer" data-seite="leer" hidden>
+        <svg class="symbol leer-symbol"><use href="#i-scan" /></svg>
+        <h2>Noch kein Scan</h2>
+        <p>Scanne deine Grube oder lade eine Scan-Datei. Danach stehen hier Folie, Wasser und Material.</p>
+        <button type="button" class="knopf haupt" data-gehe="scan">Zum Scan</button>
+      </section>
+
+      <!-- Reiter: Ergebnis -->
+      <section class="seite" data-seite="ergebnis" hidden>
+        <div id="kennzahlen" class="gruppen"></div>
+        <section class="hinweise" id="hinweise"></section>
+        <h2 class="gruppen-titel">Wie genau ist das?</h2>
+        <ul class="liste-gruppe tipps">
+          <li>Das iPhone misst an einer Stelle auf etwa 1 bis 2 cm genau. Über 10 bis 15 m Strecke kommen 1 bis 2 % Abweichung dazu.</li>
+          <li>Gemessen wird der längste Schnitt über die echte Oberfläche, also über Stufen, Ufergraben und Kapillarsperre.</li>
+          <li>Scharfe Kanten rundet der Scan leicht ab. Deshalb kommt der Sicherheitszuschlag auf die gemessene Länge.</li>
+          <li><b>Vor dem Bestellen</b> das Folienmaß einmal mit dem Maßband über die tiefste Stelle prüfen.</li>
+        </ul>
+        <p class="fuss" id="erkannt"></p>
+      </section>
+
+      <!-- Reiter: Karte -->
+      <section class="seite" data-seite="karte" hidden>
+        <div class="karte-box">
+          <div class="segment" role="group" aria-label="Werkzeug auf der Karte" id="karten-modus">
+            <button type="button" data-modus="ansehen" aria-pressed="true">Tiefe</button>
+            <button type="button" data-modus="messen" aria-pressed="false">Messen</button>
+            <button type="button" data-modus="rand" aria-pressed="false">Oberkante</button>
+          </div>
+          <canvas id="karte" class="karte"></canvas>
+          <p class="zeiger" id="zeiger" role="status"></p>
+          <button type="button" id="randweg" class="knopf weich klein" hidden>Randpunkte löschen</button>
+          <div class="legende" id="legende"></div>
+        </div>
+        <div class="zweispaltig">
+          <section class="karte-box">
+            <h2>Längsschnitt</h2>
+            <canvas id="profil-laengs" class="profil"></canvas>
+            <p class="klein" id="profil-laengs-text"></p>
+          </section>
+          <section class="karte-box">
+            <h2>Querschnitt</h2>
+            <canvas id="profil-quer" class="profil"></canvas>
+            <p class="klein" id="profil-quer-text"></p>
+          </section>
+        </div>
+      </section>
+
+      <!-- Reiter: 3D -->
+      <section class="seite" data-seite="3d" hidden>
+        <div class="modell" id="modell">
+          <div class="modell-oben">
+            <div class="segment glas" role="group" aria-label="Färbung" id="farb-modus" hidden>
+              <button type="button" data-modus="zonen" aria-pressed="true">Zonen</button>
+              <button type="button" data-modus="foto" aria-pressed="false">Foto</button>
+            </div>
+          </div>
+          <div class="fuell-anzeige glas" id="fuell-anzeige" hidden>
+            <div><b id="fuell-liter">0</b><span>Liter</span></div>
+            <div><b id="fuell-tiefe">0</b><span>Wassertiefe</span></div>
+            <div><b id="fuell-zeit">0</b><span>Fülldauer</span></div>
+          </div>
+        </div>
+        <div class="modell-leiste">
+          <button type="button" id="fuellen" class="knopf haupt">Teich füllen</button>
+          <label class="schalter-zeile kompakt"><span><b>Wasser zeigen</b></span><input type="checkbox" id="wasser" class="schieber" checked /></label>
+        </div>
+        <p class="fuss">Mit einem Finger drehen, mit zwei Fingern zoomen und verschieben.</p>
+      </section>
+
+      <!-- Reiter: Material -->
+      <section class="seite" data-seite="material" hidden>
+        <ul class="liste-gruppe material" id="materialliste"></ul>
+        <p class="fuss" id="material-fuss">Mengen ohne Verschnitt. Pflanzen und Pumpe nach den NaturaGart-Regeln aus dem Teichplaner.</p>
+        <div class="knopf-reihe">
+          <button type="button" id="teilen" class="knopf haupt" hidden><svg class="symbol"><use href="#i-teilen" /></svg>Teilen</button>
+          <button type="button" id="kopieren" class="knopf weich">Kopieren</button>
+          <button type="button" id="drucken" class="knopf weich">Drucken</button>
+        </div>
+      </section>
+    </main>
+
+    <p class="meldung" id="meldung" role="alert" hidden></p>
+
+    <nav class="reiter" aria-label="Bereiche">
+      <button type="button" data-reiter="scan" aria-current="page"><svg class="symbol"><use href="#i-scan" /></svg><span>Scan</span></button>
+      <button type="button" data-reiter="ergebnis"><svg class="symbol"><use href="#i-ergebnis" /></svg><span>Ergebnis</span></button>
+      <button type="button" data-reiter="karte"><svg class="symbol"><use href="#i-karte" /></svg><span>Karte</span></button>
+      <button type="button" data-reiter="3d"><svg class="symbol"><use href="#i-3d" /></svg><span>3D</span></button>
+      <button type="button" data-reiter="material"><svg class="symbol"><use href="#i-material" /></svg><span>Material</span></button>
+    </nav>
+
+    <!-- Optionen als Blatt -->
+    <dialog id="optionen" class="blatt" aria-labelledby="optionen-titel">
+      <header class="blatt-kopf">
+        <span></span>
+        <h2 id="optionen-titel">Optionen</h2>
+        <button type="button" id="optionen-zu" class="text-knopf stark">Fertig</button>
+      </header>
+      <div class="blatt-inhalt" id="einstellungen">
+        <h3 class="gruppen-titel">Folie</h3>
+        <div class="liste-gruppe">
+          <div class="feld"><label for="randzugabe">Randzugabe je Seite</label><span class="eingabe"><input id="randzugabe" type="number" inputmode="decimal" min="0" max="200" step="5" /> cm</span></div>
+          <div class="feld"><label for="zuschlag">Sicherheitszuschlag</label><span class="eingabe"><input id="zuschlag" type="number" inputmode="decimal" min="0" max="20" step="0.5" /> %</span></div>
+        </div>
+        <h3 class="gruppen-titel">Wasser</h3>
+        <div class="liste-gruppe">
+          <div class="feld"><label for="wasserspiegel">Wasserspiegel unter der Oberkante</label><span class="eingabe"><input id="wasserspiegel" type="number" inputmode="decimal" min="0" max="50" step="1" /> cm</span></div>
+          <div class="feld"><label for="schlauch">Schlauch beim Füllen</label><span class="eingabe"><input id="schlauch" type="number" inputmode="decimal" min="1" max="200" step="1" /> l/min</span></div>
+        </div>
+        <h3 class="gruppen-titel">Tiefenzonen</h3>
+        <div class="liste-gruppe" id="zonen"></div>
+        <p class="fuss">Wie im Teichplaner (NaturaGart): Jede Zone reicht bis zur eingetragenen Wassertiefe. Der Uferrand (bis 0 cm) liegt zwischen Oberkante und Wasserspiegel.</p>
+        <button type="button" id="zone-neu" class="knopf weich klein">Zone hinzufügen</button>
+        <h3 class="gruppen-titel">Technik und Material</h3>
+        <div class="liste-gruppe">
+          <div class="feld"><label for="substrat">Substrat in Sumpf und Flachwasser</label><span class="eingabe"><input id="substrat" type="number" inputmode="decimal" min="0" max="50" step="1" /> cm</span></div>
+          <div class="feld"><label for="nutzung">Nutzung (für die Pumpe)</label><span class="eingabe"><select id="nutzung"><option value="natur">Naturteich</option><option value="schwimm">Schwimmteich</option><option value="fisch">Fischteich</option><option value="koi">Koi mit Fütterung</option></select></span></div>
+        </div>
+        <h3 class="gruppen-titel">Deine Preise</h3>
+        <div class="liste-gruppe">
+          <div class="feld"><label for="preis-folie">Teichfolie</label><span class="eingabe"><input id="preis-folie" type="number" inputmode="decimal" min="0" step="0.1" placeholder="–" /> € je m²</span></div>
+          <div class="feld"><label for="preis-vlies">Teichvlies</label><span class="eingabe"><input id="preis-vlies" type="number" inputmode="decimal" min="0" step="0.1" placeholder="–" /> € je m²</span></div>
+          <div class="feld"><label for="preis-ufermatte">Ufermatte</label><span class="eingabe"><input id="preis-ufermatte" type="number" inputmode="decimal" min="0" step="0.1" placeholder="–" /> € je m</span></div>
+          <div class="feld"><label for="preis-substrat">Substrat</label><span class="eingabe"><input id="preis-substrat" type="number" inputmode="decimal" min="0" step="1" placeholder="–" /> € je m³</span></div>
+          <div class="feld"><label for="preis-pflanze">Teichpflanze</label><span class="eingabe"><input id="preis-pflanze" type="number" inputmode="decimal" min="0" step="0.1" placeholder="–" /> € je Stück</span></div>
+        </div>
+        <p class="fuss">Trage die Preise deines Händlers ein. Dann rechnet die Materialliste die Kosten aus.</p>
+        <details class="mehr">
+          <summary>Für Fortgeschrittene</summary>
+          <div class="liste-gruppe">
+            <div class="feld"><label for="korrektur">Oberkante verschieben</label><span class="eingabe"><input id="korrektur" type="number" inputmode="decimal" step="1" /> cm</span></div>
+            <div class="feld"><label for="schwelle">Grube ab Tiefe</label><span class="eingabe"><input id="schwelle" type="number" inputmode="decimal" min="1" max="30" step="1" /> cm</span></div>
+            <div class="feld"><label for="glaettung">Unebenheiten ignorieren bis</label><span class="eingabe"><input id="glaettung" type="number" inputmode="decimal" min="0" max="10" step="0.5" /> cm</span></div>
+            <div class="feld"><label for="oben">Achse „oben“</label><span class="eingabe"><select id="oben"><option value="auto">automatisch</option><option value="+y">+Y</option><option value="-y">−Y</option><option value="+z">+Z</option><option value="-z">−Z</option></select></span></div>
+            <div class="feld"><label for="einheit">Einheit der Datei</label><span class="eingabe"><select id="einheit"><option value="auto">automatisch</option><option value="m">Meter</option><option value="cm">Zentimeter</option><option value="mm">Millimeter</option></select></span></div>
+          </div>
+        </details>
+        <button type="button" id="zuruecksetzen" class="knopf weich rot">Alle Optionen zurücksetzen</button>
+      </div>
+    </dialog>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

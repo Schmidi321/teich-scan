@@ -1,0 +1,36 @@
+{
+  "expo": {
+    "name": "Teich-Scan",
+    "slug": "teich-scan",
+    "owner": "appreich-apps",
+    "scheme": "teich-scan",
+    "version": "1.0.0",
+    "platforms": [
+      "ios"
+    ],
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "deploymentTarget": "17.0",
+      "bundleIdentifier": "de.appreich.teichscan",
+      "appleTeamId": "7636UDD394",
+      "infoPlist": {
+        "CFBundleDisplayName": "Teich-Scan",
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSCameraUsageDescription": "Teich-Scan braucht die Kamera, um deine Teichgrube mit dem LiDAR-Scanner zu vermessen und in Farbe aufzunehmen. Die Bilder bleiben auf dem iPhone.",
+        "UIFileSharingEnabled": true,
+        "LSSupportsOpeningDocumentsInPlace": true
+      }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "ea7fbf4d-48b3-40e9-97fe-f1fe2b871472"
+      }
+    },
+    "plugins": [
+      "expo-status-bar"
+    ]
+  }
+}
