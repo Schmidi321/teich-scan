@@ -1,0 +1,192 @@
+# Baut die iPhone-App (mobile/) auf einem Mac bei GitHub. Nur von Hand starten:
+# Actions › iPhone-App bauen › Run workflow.
+#
+# Ohne Haken bei "adhoc" (oder ohne die Apple-Secrets) wird nur geprüft, ob alles kompiliert.
+# Mit Haken und Secrets entsteht eine signierte Ad-hoc-Datei (.ipa) zum Aufspielen per Kabel
+# auf die im Apple-Konto registrierten iPhones. Sie hängt danach am Lauf unter "Artifacts".
+#
+# Secrets (Settings › Secrets and variables › Actions), dieselben wie beim Futterhaus-Projekt:
+#   ASC_KEY_ID      Key ID des App-Store-Connect-API-Schlüssels (Rolle Admin)
+#   ASC_ISSUER_ID   Issuer ID über der Schlüsselliste
+#   ASC_KEY_P8      ganzer Text der Datei AuthKey_XXXX.p8
+
+name: iPhone-App bauen
+
+on:
+  workflow_dispatch:
+    inputs:
+      adhoc:
+        description: "Signierte Datei zum Aufspielen per Kabel bauen (Ad-hoc, registrierte iPhones)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: iphone-app
+  cancel-in-progress: true
+
+jobs:
+  bauen:
+    runs-on: macos-latest
+    timeout-minutes: 75
+    env:
+      TEAM_ID: 7636UDD394
+      CI: "1"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Pakete der App einrichten
+        working-directory: mobile
+        run: npm install --no-audit --no-fund
+
+      - name: Xcode-Projekt erzeugen (expo prebuild) und Pods einrichten
+        working-directory: mobile
+        run: npx expo prebuild --platform ios
+
+      - name: Projekt und Schema finden
+        id: projekt
+        working-directory: mobile/ios
+        run: |
+          ws=$(ls -d *.xcworkspace | head -1)
+          echo "workspace=mobile/ios/$ws" >> "$GITHUB_OUTPUT"
+          echo "scheme=${ws%.xcworkspace}" >> "$GITHUB_OUTPUT"
+          echo "Workspace $ws"
+
+      - name: Signieren oder nur prüfen?
+        id: art
+        env:
+          HAS_KEY: ${{ secrets.ASC_KEY_P8 != '' && secrets.ASC_KEY_ID != '' && secrets.ASC_ISSUER_ID != '' }}
+        run: |
+          if [ "${{ inputs.adhoc }}" = "true" ] && [ "$HAS_KEY" = "true" ]; then
+            echo "sign=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "sign=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Nur Kompilier-Test: Ad-hoc nicht gewählt oder die Apple-Secrets fehlen."
+          fi
+
+      - name: Kompilier-Test (unsigniert, fürs Gerät)
+        if: steps.art.outputs.sign == 'false'
+        run: |
+          set -o pipefail
+          xcodebuild -workspace "${{ steps.projekt.outputs.workspace }}" -scheme "${{ steps.projekt.outputs.scheme }}" \
+            -configuration Release -destination 'generic/platform=iOS' \
+            -derivedDataPath "$RUNNER_TEMP/dd" \
+            CODE_SIGNING_ALLOWED=NO build | tee "$RUNNER_TEMP/build.log" | grep -E "error:|grube-scan.*warning:|BUILD" || true
+          grep -q "BUILD SUCCEEDED" "$RUNNER_TEMP/build.log"
+
+      - name: API-Schlüssel ablegen
+        if: steps.art.outputs.sign == 'true'
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/asc"
+          printf '%s\n' "$ASC_KEY_P8" > "$RUNNER_TEMP/asc/AuthKey_${ASC_KEY_ID}.p8"
+          chmod 600 "$RUNNER_TEMP/asc/AuthKey_${ASC_KEY_ID}.p8"
+
+      - name: Archiv bauen (signiert)
+        if: steps.art.outputs.sign == 'true'
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          set -o pipefail
+          xcodebuild -workspace "${{ steps.projekt.outputs.workspace }}" -scheme "${{ steps.projekt.outputs.scheme }}" \
+            -configuration Release -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/TeichScan.xcarchive" \
+            -derivedDataPath "$RUNNER_TEMP/dd" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$RUNNER_TEMP/asc/AuthKey_${ASC_KEY_ID}.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            DEVELOPMENT_TEAM="$TEAM_ID" CODE_SIGN_STYLE=Automatic \
+            CURRENT_PROJECT_VERSION="${{ github.run_number }}" \
+            archive | tee "$RUNNER_TEMP/archive.log" | grep -E "error:|grube-scan.*warning:|ARCHIVE" || true
+          grep -q "ARCHIVE SUCCEEDED" "$RUNNER_TEMP/archive.log"
+
+      - name: Datei zum Aufspielen per Kabel (Ad-hoc)
+        if: steps.art.outputs.sign == 'true'
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          cat > "$RUNNER_TEMP/AdHoc.plist" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key><string>release-testing</string>
+            <key>destination</key><string>export</string>
+            <key>teamID</key><string>${TEAM_ID}</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>compileBitcode</key><false/>
+            <key>thinning</key><string>&lt;none&gt;</string>
+          </dict>
+          </plist>
+          PLIST
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/TeichScan.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/AdHoc.plist" \
+            -exportPath "$RUNNER_TEMP/adhoc" -allowProvisioningUpdates \
+            -authenticationKeyPath "$RUNNER_TEMP/asc/AuthKey_${ASC_KEY_ID}.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+          ls -la "$RUNNER_TEMP/adhoc"
+
+      - name: Ad-hoc-Datei aufbewahren
+        if: steps.art.outputs.sign == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: teich-scan-adhoc-${{ github.run_number }}
+          path: ${{ runner.temp }}/adhoc/*.ipa
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Protokoll aufbewahren
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: bau-protokoll
+          path: |
+            ${{ runner.temp }}/build.log
+            ${{ runner.temp }}/archive.log
+          if-no-files-found: ignore
+
+      # Jeder Bau in der Cloud lässt Xcode ein neues Entwickler-Zertifikat anlegen, dessen Schlüssel mit dem
+      # Runner verschwindet. Apple erlaubt nur wenige, deshalb nach jedem Lauf wieder widerrufen.
+      - name: Wegwerf-Zertifikate widerrufen
+        if: always() && steps.art.outputs.sign == 'true'
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          python3 -m pip install --quiet --break-system-packages pyjwt cryptography || python3 -m pip install --quiet pyjwt cryptography
+          python3 - <<'PY'
+          import json, os, time, urllib.request, jwt
+          key = open(os.path.join(os.environ["RUNNER_TEMP"], "asc", "AuthKey_%s.p8" % os.environ["ASC_KEY_ID"])).read()
+          token = jwt.encode({"iss": os.environ["ASC_ISSUER_ID"], "exp": int(time.time()) + 600, "aud": "appstoreconnect-v1"},
+                             key, algorithm="ES256", headers={"kid": os.environ["ASC_KEY_ID"], "typ": "JWT"})
+          def call(method, path):
+              req = urllib.request.Request("https://api.appstoreconnect.apple.com" + path, method=method,
+                                           headers={"Authorization": "Bearer " + token})
+              with urllib.request.urlopen(req) as r:
+                  return json.loads(r.read() or b"{}")
+          certs = call("GET", "/v1/certificates?limit=200&filter[certificateType]=DEVELOPMENT")["data"]
+          for cert in certs:
+              if cert["attributes"].get("displayName") == "Created via API":
+                  call("DELETE", "/v1/certificates/" + cert["id"])
+                  print("revoked", cert["id"])
+          PY
+
+      - name: API-Schlüssel entfernen
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/asc"
