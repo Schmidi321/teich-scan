@@ -82,6 +82,21 @@ export async function scanKurz(id: number, kurz: string) {
   }
 }
 
+/** Scan umbenennen. Leere Namen werden nicht übernommen. */
+export async function scanName(id: number, name: string) {
+  const neu = name.trim().slice(0, 80);
+  if (!neu) return;
+  const db = await oeffnen();
+  try {
+    const t = db.transaction("kopf", "readwrite");
+    const kopf = await holen(t.objectStore("kopf").get(id) as IDBRequest<ScanKopf | undefined>);
+    if (kopf) t.objectStore("kopf").put({ ...kopf, name: neu });
+    await fertig(t);
+  } finally {
+    db.close();
+  }
+}
+
 export async function scanLaden(id: number): Promise<{ netz: RohNetz; name: string } | null> {
   const db = await oeffnen();
   try {

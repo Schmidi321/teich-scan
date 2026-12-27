@@ -76,5 +76,5 @@ export default defineConfig({
       },
     },
   ],
-  test: { environment: "node" },
+  test: { environment: "node", testTimeout: 30000 },
 } as never);

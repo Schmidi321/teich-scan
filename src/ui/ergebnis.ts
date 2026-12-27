@@ -1,4 +1,5 @@
 import { NUTZUNG } from "../kern/material";
+import { UEBERLAUF_AUFFAELLIG } from "../kern/pruefung";
 import type { Einstellungen, Ergebnis } from "../kern/typen";
 import { $, cm, dauer, esc, euro, farbeSicher, ganz, komma } from "./hilfen";
 
@@ -45,6 +46,15 @@ export function materialText(e: Ergebnis, einst: Einstellungen, name: string): s
 
 function kachel(titel: string, wert: string, einheit: string, unter: string) {
   return `<div class="zahl"><div class="titel">${esc(titel)}</div><div class="wert">${esc(wert)}${einheit ? `<small>${esc(einheit)}</small>` : ""}</div><div class="unter">${esc(unter)}</div></div>`;
+}
+/** Kachel „Überlauf“: wie hoch das Wasser steigen kann, gemessen an der Oberkante. */
+function ueberlaufKachel(e: Ergebnis) {
+  const ue = e.pruefung.ueberlauf;
+  if (!ue) return kachel("Überlauf", "–", "", "nicht bestimmbar: Die Grube stößt an den Rand des Scans");
+  const unter = e.bezug - ue.hoehe;
+  if (unter > UEBERLAUF_AUFFAELLIG) return kachel("Überlauf", String(Math.round(unter * 100)), "cm", "unter der Oberkante läuft das Wasser über · Stelle auf der Karte markiert");
+  if (unter < -UEBERLAUF_AUFFAELLIG) return kachel("Überlauf", String(Math.round(-unter * 100)), "cm", "über der Oberkante: Ein Wall rund um die Grube hält das Wasser");
+  return kachel("Rand", "eben", "", "ringsum etwa gleich hoch: Das Wasser kann bis zur Oberkante steigen");
 }
 const gruppe = (titel: string, kacheln: string[], art = "") =>
   `<section class="gruppe">${titel ? `<h2 class="gruppen-titel">${esc(titel)}</h2>` : ""}<div class="kennzahlen ${art}">${kacheln.join("")}</div></section>`;
@@ -98,6 +108,10 @@ export function ergebnisZeigen(e: Ergebnis, einst: Einstellungen) {
       kachel("Teichpumpe", ganz(pumpeRund(t.pumpe)), "l/h", `mindestens · ${n.name}, ${komma(n.umwaelzung, 1)} × am Tag umwälzen`),
       kachel("Füllen dauert", dauer(t.fuellStunden), "", `mit dem Schlauch, ${einst.schlauch} l/min`),
     ]),
+    gruppe("Geprüft", [
+      ueberlaufKachel(e),
+      kachel("Steile Wände", komma(e.pruefung.steil.ab45, 1), "m²", `steiler als 45°, davon ${komma(e.pruefung.steil.ab60, 1)} m² steiler als 60°`),
+    ]),
     gruppe("Zum Vergleich", [
       kachel("Faustformel", `${komma(e.faust.laenge)} × ${komma(e.faust.breite)} m`, "", "Länge + 2 × Tiefe + 2 × Rand"),
       kachel("Oberkante", e.bezugQuelle === "auto" ? "automatisch" : `${einst.randpunkte.length} Randpunkt${einst.randpunkte.length === 1 ? "" : "e"}`, "",
@@ -120,5 +134,6 @@ export function ergebnisZeigen(e: Ergebnis, einst: Einstellungen) {
   if (e.ueberOberkante > 0.05) flaechen.push(`<span><i style="background:#b0a896"></i>über der Oberkante ${esc(komma(e.ueberOberkante, 1))} m²</span>`);
   if (e.loecherFlaeche > 0) flaechen.push(`<span><i style="background:#dc2626"></i>nicht erfasst ${esc(komma(e.loecherFlaeche, 2))} m²</span>`);
   flaechen.push(`<span><i style="background:transparent;border:2px dashed #64748b"></i>Lage der Folie</span>`);
+  if (e.pruefung.ueberlauf && e.bezug - e.pruefung.ueberlauf.hoehe > UEBERLAUF_AUFFAELLIG) flaechen.push(`<span><i style="background:#b45309;border-radius:50%"></i>Überlauf</span>`);
   $("legende").innerHTML = flaechen.join("");
 }

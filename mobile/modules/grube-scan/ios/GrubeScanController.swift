@@ -169,14 +169,21 @@ final class GrubeScanController: UIViewController {
     tafel.contentView.addSubview(unten)
     view.addSubview(tafel)
 
+    let tafelLinks = tafel.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor, constant: 10)
+    let tafelRechts = tafel.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -10)
+    tafelLinks.priority = .defaultHigh
+    tafelRechts.priority = .defaultHigh
     NSLayoutConstraint.activate([
       leiste.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 8),
       leiste.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor, constant: 16),
       leiste.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -16),
       abbrechenKnopf.heightAnchor.constraint(greaterThanOrEqualToConstant: 44),
       fertigKnopf.heightAnchor.constraint(greaterThanOrEqualToConstant: 44),
-      tafel.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor, constant: 10),
-      tafel.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -10),
+      // Auf dem iPhone fast randvoll, auf dem iPad höchstens 560 Punkt breit und in der Mitte.
+      tafelLinks,
+      tafelRechts,
+      tafel.widthAnchor.constraint(lessThanOrEqualToConstant: 560),
+      tafel.centerXAnchor.constraint(equalTo: view.centerXAnchor),
       tafel.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -6),
       unten.topAnchor.constraint(equalTo: tafel.contentView.topAnchor, constant: 16),
       unten.bottomAnchor.constraint(equalTo: tafel.contentView.bottomAnchor, constant: -16),

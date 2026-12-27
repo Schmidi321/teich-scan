@@ -29,7 +29,45 @@
         <symbol id="i-datei" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5ZM14 3v5h5M12 12v6M9 15l3 3 3-3" /></symbol>
         <symbol id="i-pfeil" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" /></symbol>
         <symbol id="i-teilen" viewBox="0 0 24 24"><path d="M12 15V3M8 7l4-4 4 4M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1" /></symbol>
+        <symbol id="i-stift" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4ZM13.5 6.5l4 4" /></symbol>
+        <symbol id="i-hilfe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M9.4 9.4a2.6 2.6 0 1 1 3.8 2.3c-.8.4-1.2 1-1.2 1.9M12 17.2h.01" /></symbol>
         <symbol id="i-weg" viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13" /></symbol>
+        <path id="teichform" d="M52 78C50 47 98 27 172 25c76-2 136 14 140 50 3 35-58 53-134 53-74 0-124-17-126-50Z" />
+        <g id="teichzonen">
+          <use href="#teichform" fill="#d9e7b0" stroke="#1f2937" stroke-opacity=".55" stroke-width="1.4" />
+          <use href="#teichform" fill="#a9d18e" transform="translate(180 76) scale(.9 .88) translate(-180 -76)" />
+          <use href="#teichform" fill="#7fc3b0" transform="translate(184 77) scale(.68 .64) translate(-180 -76)" />
+          <use href="#teichform" fill="#6aa6c8" transform="translate(188 78) scale(.48 .44) translate(-180 -76)" />
+          <use href="#teichform" fill="#4a7ea6" transform="translate(190 79) scale(.34 .28) translate(-180 -76)" />
+        </g>
+        <symbol id="b-teich" viewBox="0 0 360 150">
+          <rect width="360" height="150" fill="#d6ceba" />
+          <rect x="26" y="10" width="308" height="130" rx="4" fill="none" stroke="#334155" stroke-width="1.4" stroke-dasharray="7 5" transform="rotate(-4 180 75)" />
+          <use href="#teichzonen" transform="rotate(-4 180 75)" />
+          <path d="M44 96 316 52" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" />
+          <path d="M44 96 316 52" fill="none" stroke="#1d4ed8" stroke-width="2.5" stroke-linecap="round" />
+          <circle cx="44" cy="96" r="4" fill="#1d4ed8" /><circle cx="316" cy="52" r="4" fill="#1d4ed8" />
+        </symbol>
+        <symbol id="b-scan" viewBox="0 0 360 200">
+          <rect width="360" height="200" fill="#d6ceba" />
+          <g transform="translate(0 24)">
+            <use href="#teichform" fill="#c4ad85" stroke="#1f2937" stroke-opacity=".45" stroke-width="1.4" />
+            <use href="#teichform" fill="#b0976c" transform="translate(180 76) scale(.74 .7) translate(-180 -76)" />
+            <use href="#teichform" fill="#977e57" transform="translate(184 78) scale(.44 .38) translate(-180 -76)" />
+          </g>
+          <ellipse cx="180" cy="100" rx="158" ry="80" fill="none" stroke="#0b6e5c" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" />
+          <path d="m330 90 8 12 8-12" fill="none" stroke="#0b6e5c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M66 162 156 116 122 92Z" fill="#0b6e5c" fill-opacity=".24" />
+          <rect x="48" y="146" width="26" height="44" rx="6" fill="#1c1c1e" transform="rotate(-38 61 168)" />
+          <rect x="51" y="150" width="20" height="34" rx="3" fill="#4fd6b8" transform="rotate(-38 61 168)" />
+        </symbol>
+        <linearGradient id="b-verlauf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b6e5c" /><stop offset="1" stop-color="#0a5c86" /></linearGradient>
+        <symbol id="b-ergebnis" viewBox="0 0 360 200">
+          <rect width="360" height="200" fill="url(#b-verlauf)" />
+          <rect x="62" y="20" width="266" height="134" rx="6" fill="#fff" fill-opacity=".16" stroke="#fff" stroke-width="2" />
+          <use href="#teichzonen" transform="translate(195 87) scale(.8) translate(-180 -76)" />
+          <path d="M62 174H328M62 168v12M328 168v12M42 20V154M36 20h12M36 154h12" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="1.6" stroke-linecap="round" />
+        </symbol>
       </defs>
     </svg>
 
@@ -38,28 +76,17 @@
         <h1 id="titel">Teich-Scan</h1>
         <p id="untertitel">Folie, Wasser und Material aus dem Scan deiner Teichgrube</p>
       </div>
-      <button type="button" id="optionen-auf" class="rund" aria-label="Optionen"><svg class="symbol"><use href="#i-optionen" /></svg></button>
+      <div class="kopf-knoepfe">
+        <button type="button" id="hilfe-auf" class="rund" aria-label="Hilfe"><svg class="symbol"><use href="#i-hilfe" /></svg></button>
+        <button type="button" id="optionen-auf" class="rund" aria-label="Optionen"><svg class="symbol"><use href="#i-optionen" /></svg></button>
+      </div>
     </header>
 
     <main class="inhalt">
       <!-- Reiter: Scan -->
       <section class="seite" data-seite="scan">
         <div class="karte-box start">
-          <svg class="teichbild" viewBox="0 0 360 150" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ein Teich von oben mit seinen Tiefenzonen, der Folie und einem Schnitt">
-            <rect width="360" height="150" fill="#d6ceba" />
-            <rect x="26" y="10" width="308" height="130" rx="4" fill="none" stroke="#334155" stroke-width="1.4" stroke-dasharray="7 5" transform="rotate(-4 180 75)" />
-            <g transform="rotate(-4 180 75)">
-              <defs><path id="teichform" d="M52 78C50 47 98 27 172 25c76-2 136 14 140 50 3 35-58 53-134 53-74 0-124-17-126-50Z" /></defs>
-              <use href="#teichform" fill="#d9e7b0" stroke="#1f2937" stroke-opacity=".55" stroke-width="1.4" />
-              <use href="#teichform" fill="#a9d18e" transform="translate(180 76) scale(.9 .88) translate(-180 -76)" />
-              <use href="#teichform" fill="#7fc3b0" transform="translate(184 77) scale(.68 .64) translate(-180 -76)" />
-              <use href="#teichform" fill="#6aa6c8" transform="translate(188 78) scale(.48 .44) translate(-180 -76)" />
-              <use href="#teichform" fill="#4a7ea6" transform="translate(190 79) scale(.34 .28) translate(-180 -76)" />
-            </g>
-            <path d="M44 96 316 52" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" />
-            <path d="M44 96 316 52" fill="none" stroke="#1d4ed8" stroke-width="2.5" stroke-linecap="round" />
-            <circle cx="44" cy="96" r="4" fill="#1d4ed8" /><circle cx="316" cy="52" r="4" fill="#1d4ed8" />
-          </svg>
+          <svg class="teichbild" viewBox="0 0 360 150" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ein Teich von oben mit seinen Tiefenzonen, der Folie und einem Schnitt"><use href="#b-teich" /></svg>
           <button type="button" id="app-scan" class="knopf haupt gross" hidden><svg class="symbol"><use href="#i-scan" /></svg>Grube jetzt scannen</button>
           <label class="schalter-zeile" id="farbe-zeile" hidden>
             <span><b>In Farbe aufnehmen</b><small>Die Kamera färbt das 3D-Modell ein.</small></span>
@@ -231,6 +258,112 @@
           </div>
         </details>
         <button type="button" id="zuruecksetzen" class="knopf weich rot">Alle Optionen zurücksetzen</button>
+      </div>
+    </dialog>
+    <!-- Einführung beim ersten Start -->
+    <dialog id="einfuehrung" class="einfuehrung" aria-label="Einführung">
+      <header class="einf-kopf"><button type="button" id="einf-weg" class="text-knopf">Überspringen</button></header>
+      <div class="einf-seiten" id="einf-seiten">
+        <section class="einf-seite">
+          <svg class="einf-bild" viewBox="0 0 360 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#b-teich" /></svg>
+          <h2>Deine Teichgrube in Zahlen</h2>
+          <p>Aus dem Scan der leeren Grube rechnet Teich-Scan, wie groß die Folie sein muss, wie viel Wasser hineinpasst und welches Material du brauchst.</p>
+        </section>
+        <section class="einf-seite">
+          <svg class="einf-bild" viewBox="0 0 360 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#b-scan" /></svg>
+          <h2>So scannst du</h2>
+          <ol class="einf-liste">
+            <li>Die Grube ist leer und trocken. Das LiDAR sieht nicht durch Wasser.</li>
+            <li>Geh langsam einmal ganz herum, das iPhone schräg nach unten.</li>
+            <li>Nimm etwa 1 m Gelände rundherum mit. Daraus wird die Oberkante.</li>
+          </ol>
+          <p class="klein" id="einf-scanweg">Im Browser scannst du mit einer Scanner-App und lädst die OBJ-Datei.</p>
+        </section>
+        <section class="einf-seite">
+          <svg class="einf-bild" viewBox="0 0 360 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#b-ergebnis" /></svg>
+          <h2>So liest du das Ergebnis</h2>
+          <ol class="einf-liste">
+            <li>Oben steht das Folienmaß zum Bestellen.</li>
+            <li>Auf der Karte zeigt ein Tipp die Tiefe an jeder Stelle.</li>
+            <li>Die Materialliste kannst du teilen oder kopieren.</li>
+          </ol>
+        </section>
+      </div>
+      <div class="einf-punkte" id="einf-punkte" role="img" aria-label="Seite 1 von 3"><i class="an"></i><i></i><i></i></div>
+      <footer class="einf-fuss">
+        <button type="button" id="einf-weiter" class="knopf haupt gross">Weiter</button>
+        <button type="button" id="einf-beispiel" class="knopf weich" hidden>Erst die Beispielgrube ansehen</button>
+      </footer>
+    </dialog>
+
+    <!-- Hilfe als Blatt -->
+    <dialog id="hilfe" class="blatt" aria-labelledby="hilfe-titel">
+      <header class="blatt-kopf">
+        <span></span>
+        <h2 id="hilfe-titel">Hilfe</h2>
+        <button type="button" id="hilfe-zu" class="text-knopf stark">Fertig</button>
+      </header>
+      <div class="blatt-inhalt hilfe-text">
+        <h3 class="gruppen-titel">So geht es</h3>
+        <ol class="liste-gruppe schritte">
+          <li><b>Grube scannen</b><span id="hilfe-scan">Mit einer Scanner-App (zum Beispiel „3d Scanner App“) scannen, als OBJ exportieren und unter „Scan“ laden.</span></li>
+          <li><b>Ergebnis lesen</b>Oben steht das Folienmaß zum Bestellen. Darunter Wassermenge, Wasseroberfläche, Tiefe und die Flächen der Tiefenzonen.</li>
+          <li><b>Nachsehen und prüfen</b>Auf der Karte eine Stelle antippen zeigt die Tiefe, „Messen“ misst eine Strecke. In 3D lässt sich der Teich füllen.</li>
+          <li><b>Material mitnehmen</b>Die Liste mit Folie, Vlies, Ufermatten, Substrat, Pflanzen und Pumpe lässt sich teilen oder kopieren.</li>
+        </ol>
+
+        <h3 class="gruppen-titel">Welche Geräte gehen?</h3>
+        <div class="liste-gruppe">
+          <p class="geraet-stand" id="geraet-stand">Im Browser ist kein Live-Scan möglich. Scan-Dateien lassen sich auf jedem Gerät laden.</p>
+          <div>
+            <b>Scannen: iPhone mit LiDAR-Scanner</b>
+            <ul class="geraete">
+              <li>iPhone 12 Pro, 12 Pro Max</li>
+              <li>iPhone 13 Pro, 13 Pro Max</li>
+              <li>iPhone 14 Pro, 14 Pro Max</li>
+              <li>iPhone 15 Pro, 15 Pro Max</li>
+              <li>iPhone 16 Pro, 16 Pro Max</li>
+              <li>iPhone 17 Pro, 17 Pro Max</li>
+              <li>iPhone 18 Pro, 18 Pro Max</li>
+            </ul>
+          </div>
+          <div>
+            <b>Scannen: iPad mit LiDAR-Scanner</b>
+            <ul class="geraete eine">
+              <li>iPad Pro 11″ (2., 3. und 4. Generation)</li>
+              <li>iPad Pro 11″ (M4 und M5)</li>
+              <li>iPad Pro 12,9″ (4. Generation und neuer)</li>
+              <li>iPad Pro 13″ (M4 und M5)</li>
+            </ul>
+          </div>
+          <p>Die anderen iPhones und iPads haben keinen LiDAR-Scanner, auch nicht das iPhone Air oder das iPad Air. Sie können nicht scannen, aber Scan-Dateien auswerten.</p>
+          <p><b>Nötige Version:</b> Die App läuft ab iOS 17 und iPadOS 17. Die Web-Fassung braucht einen aktuellen Browser, auf dem iPhone ab iOS 16.</p>
+          <p class="klein">Geräteliste nach Apple, Stand Dezember 2026.</p>
+        </div>
+
+        <h3 class="gruppen-titel">Die Bereiche</h3>
+        <ul class="liste-gruppe begriffe">
+          <li><b>Scan</b>Grube scannen oder Datei laden, dazu die letzten Scans.</li>
+          <li><b>Ergebnis</b>Folienmaß, Wasser, Tiefenzonen, Mengen für die Bestellung.</li>
+          <li><b>Karte</b>Tiefenkarte von oben, Längs- und Querschnitt.</li>
+          <li><b>3D</b>Die Grube zum Drehen, in Zonenfarben oder in den Farben des Scans.</li>
+          <li><b>Material</b>Die Einkaufsliste, mit Kosten, wenn Preise eingetragen sind.</li>
+        </ul>
+
+        <h3 class="gruppen-titel">Was die Begriffe bedeuten</h3>
+        <ul class="liste-gruppe begriffe">
+          <li><b>Oberkante</b>Die Höhe des Geländes am Grubenrand. Von dort wird die Tiefe gemessen.</li>
+          <li><b>Wasserspiegel</b>Liegt etwas unter der Oberkante (Vorgabe 10 cm). Wassermenge und Zonen zählen ab hier.</li>
+          <li><b>Randzugabe</b>So viel Folie steht auf jeder Seite über den Grubenrand hinaus (Vorgabe 50 cm).</li>
+          <li><b>Sicherheitszuschlag</b>Kommt auf die gemessene Länge, weil der Scan scharfe Kanten leicht abrundet (Vorgabe 3 %).</li>
+          <li><b>Messunsicherheit</b>So genau ist das Folienmaß etwa. Vor dem Bestellen einmal mit dem Maßband gegenprüfen.</li>
+        </ul>
+
+        <h3 class="gruppen-titel">Deine Daten</h3>
+        <div class="liste-gruppe">
+          <p>Scans und Einstellungen bleiben auf diesem Gerät. Es wird nichts hochgeladen, die Rechnung läuft auf dem Gerät selbst.</p>
+        </div>
+        <button type="button" id="einf-nochmal" class="knopf weich">Einführung noch einmal zeigen</button>
       </div>
     </dialog>
     <script type="module" src="/src/main.ts"></script>

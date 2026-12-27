@@ -1,6 +1,7 @@
 import { bezugAuto, grubeFinden, huelle, kontur, konturLaenge, median, offenerRand, quantil, ringHoehen } from "./grube";
 import { technik } from "./material";
 import { feldBauen, folieAusrichten } from "./profile";
+import { steileWaende, ueberlauf } from "./pruefung";
 import type { Einstellungen, Ergebnis, Netz, Raster, Zone } from "./typen";
 
 /**
@@ -143,8 +144,17 @@ export function auswerten(netz: Netz, r: Raster, e: Einstellungen): Ergebnis | {
   if (offen > 0.1) {
     hinweise.push(`Die Grube stößt auf etwa ${offen.toFixed(1).replace(".", ",")} m an den Rand des Scans. Dort fehlt das Gelände außen herum, Umriss und Folie können zu klein sein. Einmal ganz um die Grube herumgehen.`);
   }
-  if (streuung > 0.08) {
+  // Stößt die Grube an den Rand des Scans, ist der Rand dort unbekannt: dann keine Aussage zum Überlauf.
+  const pruefung = { steil: steileWaende(r, maske, F.hf), ueberlauf: offen > 0.1 ? null : ueberlauf(r, tiefeK) };
+  // Läuft das Wasser über, bevor der geplante Wasserspiegel erreicht ist?
+  const fehlt = pruefung.ueberlauf ? bezug - e.wasserspiegel - pruefung.ueberlauf.hoehe : 0;
+  if (fehlt > 0.01) {
+    hinweise.push(`Der Teich läuft über, bevor der geplante Wasserspiegel erreicht ist: An der markierten Stelle auf der Karte liegt der Rand ${cm(fehlt)} zu tief. Dort den Rand anheben oder den Wasserspiegel in den Optionen tiefer setzen.`);
+  } else if (streuung > 0.08) {
     hinweise.push(`Das Gelände am Rand ist ungleich hoch (${cm(streuung)} Unterschied). Als Oberkante zählt der Mittelwert. Für die echte Wasserlinie Randpunkte auf der Karte antippen.`);
+  }
+  if (pruefung.steil.ab45 > 1) {
+    hinweise.push(`Etwa ${pruefung.steil.ab45.toFixed(1).replace(".", ",")} m² der Wände sind steiler als 45°. Auf so steilen Flächen bleibt loses Substrat nicht liegen.`);
   }
   const abweichung = (faust.laenge - L) / L;
   if (Math.abs(abweichung) > 0.05) {
@@ -175,6 +185,7 @@ export function auswerten(netz: Netz, r: Raster, e: Einstellungen): Ergebnis | {
     unsicherheit,
     hinweise,
     technik: tech,
+    pruefung,
     boden: bodenSortiert,
     zellflaeche,
     maske,

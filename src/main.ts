@@ -9,9 +9,11 @@ import { ausrichten, objLesen, type RohNetz } from "./kern/netz";
 import { rastern } from "./kern/raster";
 import { alsObj, testgrube } from "./kern/testgrube";
 import { dateiLesen } from "./laden";
+import { einfuehrungEinrichten } from "./ui/einfuehrung";
 import { ergebnisZeigen, materialText } from "./ui/ergebnis";
 import { folienplanZeichnen } from "./ui/folienplan";
 import { formularEinrichten } from "./ui/formular";
+import { hilfeEinrichten } from "./ui/hilfe";
 import { $, beiFarbwechsel, dauer, ganz, istDunkel, komma, kurzWarten } from "./ui/hilfen";
 import { kartenHilfeZeigen, kartenWerkzeugEinrichten } from "./ui/karten-werkzeug";
 import { beiReiterWechsel, meldung, reiterAktuell, reiterEinrichten, reiterZeigen } from "./ui/reiter";
@@ -295,6 +297,7 @@ if ("serviceWorker" in navigator && !inDerApp() && location.protocol === "https:
 
 reiterEinrichten();
 formularEinrichten();
+hilfeEinrichten(einfuehrungEinrichten(() => $("beispiel").click()));
 kartenWerkzeugEinrichten();
 beiReiterWechsel((r) => {
   if (r !== "3d") fuellStopp();
@@ -309,6 +312,11 @@ verlaufEinrichten(async (id) => {
   } catch {
     status("Dieser Scan ließ sich nicht mehr öffnen.", true);
   }
+}, (id, name) => {
+  // Ist der umbenannte Scan gerade offen, den Namen auch oben in der Seite nachführen.
+  if (z.scanId !== id) return;
+  z.dateiname = name;
+  reiterZeigen(reiterAktuell(), false);
 });
 
 // In der iPhone-App: Live-Scan über das LiDAR-Modul.

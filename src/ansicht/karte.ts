@@ -1,4 +1,5 @@
 import { zoneVon } from "../kern/auswertung";
+import { UEBERLAUF_AUFFAELLIG } from "../kern/pruefung";
 import type { Einstellungen, Ergebnis, Raster } from "../kern/typen";
 
 export const FARBE_LAENGS = "#1d4ed8";
@@ -124,6 +125,7 @@ export interface KartenExtra {
 }
 
 export const FARBE_MESSEN = "#7c3aed";
+export const FARBE_UEBERLAUF = "#b45309";
 
 /** Ganze Karte zeichnen. Gibt den Maßstab zurück (für Klicks und Mauszeiger). */
 export function karteZeichnen(canvas: HTMLCanvasElement, r: Raster, erg: Ergebnis, e: Einstellungen, bild: HTMLCanvasElement, extra?: KartenExtra): Massstab {
@@ -182,6 +184,21 @@ export function karteZeichnen(canvas: HTMLCanvasElement, r: Raster, erg: Ergebni
   ctx.closePath();
   ctx.fill();
   etikett(ctx, tx + 8, ty + 4, `tiefste Stelle ${Math.round(erg.tiefeMax * 100)} cm`, "#111827");
+
+  // Überlaufstelle: Hier läuft das Wasser zuerst über den Rand.
+  // Nur wenn der Rand dort merklich tiefer liegt: Auf ebenem Rand wäre die Stelle zufällig.
+  const ue = erg.pruefung.ueberlauf;
+  if (ue && erg.bezug - ue.hoehe > UEBERLAUF_AUFFAELLIG) {
+    const x = m.px(ue.punkt[0]), y = m.py(ue.punkt[1]);
+    ctx.fillStyle = FARBE_UEBERLAUF;
+    ctx.strokeStyle = "#fff";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(x, y, 6, 0, 2 * Math.PI);
+    ctx.fill();
+    ctx.stroke();
+    etikett(ctx, x + 8, y - 6, "Überlauf", FARBE_UEBERLAUF);
+  }
 
   // Angetippte Randpunkte
   for (const p of e.randpunkte) {

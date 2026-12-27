@@ -1,4 +1,5 @@
 import type { Nutzung, Technik } from "./material";
+import type { Pruefung } from "./pruefung";
 /** Dreiecksnetz in Metern. pos = (a, b, h) je Punkt: a/b waagerecht, h nach oben. */
 export interface Netz {
   pos: Float32Array;
@@ -102,6 +103,8 @@ export interface Ergebnis {
   unsicherheit: number;
   hinweise: string[];
   technik: Technik;
+  /** Steile Wände und Höhenunterschied am Rand. */
+  pruefung: Pruefung;
   /** Bodenhöhen aller Grubenzellen, aufsteigend sortiert (für das Füllen). */
   boden: Float32Array;
   zellflaeche: number;
